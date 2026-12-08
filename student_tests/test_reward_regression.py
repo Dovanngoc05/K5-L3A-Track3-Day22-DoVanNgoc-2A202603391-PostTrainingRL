@@ -27,9 +27,19 @@ CASES = [
     ("   Đáp số: 12", "12", False),
     ("Đáp số: 12   ", "12", False),
     ("Đáp số: 12\nKiểm tra lại kết quả.", "12", False),
+    ("Đáp số: 40-12", "-12", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": (
+        "Phép trừ chưa rút gọn liền nhau (40-12, giá trị thực là 28): "
+        "regex `-?[0-9]+` của weak_verifier tách nhầm dấu trừ nhị phân thành số âm `-12`, "
+        "nên chấm nhầm 1.0 dù đáp án không phải một số nguyên chuẩn C1."
+    ),
+    "text": "Đáp số: 40-12",
+    "answer": "-12",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
